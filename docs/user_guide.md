@@ -1,4 +1,4 @@
-@mainpage
+# NCEPLIBS-w3emc {#w3emc-main}
 
 # Introduction
 
@@ -200,11 +200,4 @@ Some legacy dummy subroutines are in xdopen.f. See also w3log()\*.
   w3ft40()\*, w3ft41()\*
 
 \**Deprecated subroutines. Build with -DBUILD_DEPRECATED=ON to compile these.*
-
-# Documentation for Previous Versions
-
-* [NCEPLIBS-w3emc Version 2.11.0](ver-2.11.0/index.html)
-* [NCEPLIBS-w3emc Version 2.10.0](ver-2.10.0/index.html)
-* [NCEPLIBS-w3emc Version 2.9.3](ver-2.9.3/index.html)
-* [NCEPLIBS-w3emc Version 2.9.2](ver-2.9.2/index.html)
 
