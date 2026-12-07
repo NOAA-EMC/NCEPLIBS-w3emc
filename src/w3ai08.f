@@ -508,7 +508,7 @@ C>byte following 'grib'. If they exist extract counts from gds and
 C>bms. Extract count from bds. determine if sum of counts actually
 C>places terminator '7777' at the correct location.
 C>
-C> @param[in] msga grib field - "grib" thru "7777".``
+C> @param[in] msga grib field - "grib" thru "7777".
 C> @param[inout] kptr array containing storage for following parameters.
 C> - 1: Unused.
 C> - 2: Unused.
