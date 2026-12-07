@@ -193,8 +193,7 @@ struct time_data MPI_Topo_test_data;
  * @param lng
  * @author Jim Tuccillo @date August 1999
  */
-int bucket (lng)
-int    lng;
+int bucket (int lng)
 {
     int    i, j;
     if (lng <= 0) {return(0);}
@@ -208,8 +207,7 @@ int    lng;
  * @param timer
  * @author Jim Tuccillo @date August 1999
  */
-void elapse (timer)
-double *timer;
+void elapse (double *timer)
 {
 #ifdef _AIX
     *timer = rtc();
@@ -231,9 +229,7 @@ double *timer;
  * @param sys
  * @author Jim Tuccillo @date August 1999
  */
-void cputim (usr, sys)
-double *usr;
-double *sys;
+void cputim (double *usr, double *sys)
 {
     typedef struct { int tms_utime;
         int tms_stime;
@@ -253,8 +249,7 @@ double *sys;
  * @param time
  * @author Jim Tuccillo @date August 1999
  */
-void start_timer (time)
-struct time_data *time;
+void start_timer (struct time_data *time)
 {
     double user, sys;
     double wall;
@@ -272,8 +267,7 @@ struct time_data *time;
  * @param time
  * @author Jim Tuccillo @date August 1999
  */
-void end_timer (time)
-struct time_data *time;
+void end_timer (struct time_data * time)
 {
     double user, sys;
     double wall;
