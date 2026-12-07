@@ -350,9 +350,7 @@ void resource ()
  * @param time
  * @author Jim Tuccillo @date August 1999
  */
-void print_timing (string, time)
-char             *string;
-struct time_data *time;
+void print_timing (char *string, struct time_data *time)
 {
     if (time->c_calls > 0) {
         fprintf (fp, "Information for %s: AVG. Length = %13.2f, CALLS = %d, WALL = %13.3f, CPU = %13.3f \n",
