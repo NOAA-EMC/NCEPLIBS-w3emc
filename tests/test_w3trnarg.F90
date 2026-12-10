@@ -103,7 +103,7 @@ contains
     call get_command_argument(0, prog_name)
     temp_file = trim(prog_name) // '.stdin'
     do i = 1, len_trim(temp_file)
-      if (temp_file(i:i) == '/' .or. temp_file(i:i) == '\') temp_file(i:i) = '_'
+      if (temp_file(i:i) == '/' .or. temp_file(i:i) == achar(92)) temp_file(i:i) = '_'
     end do
 
     subdir = ' '

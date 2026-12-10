@@ -9,6 +9,13 @@ file(STRINGS "VERSION" pVersion)
 # Set up CMake project.
 project(w3emc VERSION ${pVersion} LANGUAGES C Fortran)
 
+if(CMAKE_C_COMPILER_ID STREQUAL "NVHPC" OR CMAKE_Fortran_COMPILER_ID STREQUAL "NVHPC")
+  message(WARNING "NVHPC compiler support is experimental and is not officially supported.")
+endif()
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang" OR CMAKE_Fortran_COMPILER_ID STREQUAL "Flang")
+  message(WARNING "Clang/Flang compiler support is experimental and is not officially supported.")
+endif()
+
 # Handle user options.
 option(ENABLE_DOCS "Enable generation of doxygen-based documentation." OFF)
 option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
@@ -95,7 +102,7 @@ elseif(CMAKE_Fortran_COMPILER_ID MATCHES "^(NVHPC)$")
   set(CMAKE_Fortran_FLAGS_DEBUG "-O0")
   set(fortran_d_flags "-r8")
 else()
-  message(FATAL_ERROR "Unsupported Fortran compiler '${CMAKE_Fortran_COMPILER_ID}'")
+  message(WARNING "Unsupported Fortran compiler '${CMAKE_Fortran_COMPILER_ID}'")
 endif()
 
 # Deal with argument mismatch on GNU compilers version 10 or later.
