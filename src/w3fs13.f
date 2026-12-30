@@ -13,26 +13,29 @@ C>
 C> @note This procedure is valid only from the years 1901-2099 inclusive.
 C>
       SUBROUTINE W3FS13(IYR, IMO, IDA, JDY)
-  IMPLICIT NONE
-  INTEGER, INTENT(IN)  :: IYR, IMO, IDA
-  INTEGER, INTENT(OUT) :: JDY
-  INTEGER :: ISET, I
-  INTEGER, PARAMETER :: JTABLE(24) = [ &
-       0,   0,  31,  31,  60,  59,  91,  90, 121, 120, 152, 151, &
-     182, 181, 213, 212, 244, 243, 274, 273, 305, 304, 335, 334 ]
+      IMPLICIT NONE
+      INTEGER, INTENT(IN)  :: IYR, IMO, IDA
+      INTEGER, INTENT(OUT) :: JDY
+      INTEGER :: ISET, I
+      INTEGER :: JTABLE(24)
+      DATA JTABLE /
+     &   0,   0,  31,  31,  60,  59,  91,  90, 121, 120, 152, 151,
+     & 182, 181, 213, 212, 244, 243, 274, 273, 305, 304, 335, 334/
 
-  IF (IMO < 1 .OR. IMO > 12) THEN
-    JDY = -1 ! Error flag
-    RETURN
-  END IF
+      IF (IMO .LT. 1 .OR. IMO .GT. 12) THEN
+        JDY = -1
+        RETURN
+      END IF
 
-  ! Full Gregorian leap year rule (safe for 4-digit years)
-  IF ((MOD(IYR, 4) == 0 .AND. MOD(IYR, 100) /= 0) .OR. (MOD(IYR, 400) == 0)) THEN
-    ISET = 1
-  ELSE
-    ISET = 0
-  END IF
+C     Full Gregorian leap year rule (safe for 4-digit years)
+      IF ((MOD(IYR, 4) .EQ. 0 .AND. MOD(IYR, 100) .NE. 0)
+     &    .OR. (MOD(IYR, 400) .EQ. 0)) THEN
+        ISET = 1
+      ELSE
+        ISET = 0
+      END IF
 
-  I = IMO * 2 - ISET
-  JDY = JTABLE(I) + IDA
-END SUBROUTINE W3FS13
+      I = IMO * 2 - ISET
+      JDY = JTABLE(I) + IDA
+      RETURN
+      END
